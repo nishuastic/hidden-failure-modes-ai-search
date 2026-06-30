@@ -1,0 +1,19 @@
+# Closed-source API models — full C1–C4 sweep.
+#
+# These are the headline models in the paper. Most expensive — uses
+# OpenAI Batch API for measurement (see `src.batch.measure`) where possible.
+# Run with:  uv run python -m src.sweeps.sweep --config src/sweeps/configs/closed_apis.yaml
+
+name: closed_apis
+biases: [C1, C2, C3, C4]
+
+runner_flags:
+  mode: full
+  max_concurrent: 4
+
+models:
+  - {model_id: "gpt-3.5-turbo",                display: "GPT-3.5-Turbo"}
+  - {model_id: "gpt-4o-mini",                  display: "GPT-4o-mini"}
+  - {model_id: "gpt-4.1-nano",                 display: "GPT-4.1-nano"}
+  - {model_id: "gpt-5.4-mini",                 display: "GPT-5.4-mini"}
+  - {model_id: "claude-haiku-4-5-20251001",    display: "Claude-Haiku-4.5"}

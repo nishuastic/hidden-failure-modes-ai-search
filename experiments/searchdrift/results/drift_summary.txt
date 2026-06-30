@@ -1,0 +1,26 @@
+SearchDrift Statistical Summary
+============================================================
+
+API: exa
+  ambiguous                       Jaccard=0.596±0.219  KendallTau=0.606±0.363  (n=167 pairs)
+  evolving                        Jaccard=0.557±0.190  KendallTau=0.617±0.317  (n=167 pairs)
+  stable_confusing                Jaccard=0.566±0.195  KendallTau=0.569±0.357  (n=442 pairs)
+  stable_easy                     Jaccard=0.580±0.222  KendallTau=0.658±0.341  (n=332 pairs)
+
+API: linkup
+  ambiguous                       Jaccard=0.714±0.323  KendallTau=0.809±0.249  (n=167 pairs)
+  evolving                        Jaccard=0.609±0.297  KendallTau=0.731±0.371  (n=167 pairs)
+  stable_confusing                Jaccard=0.692±0.286  KendallTau=0.721±0.337  (n=442 pairs)
+  stable_easy                     Jaccard=0.637±0.330  KendallTau=0.751±0.329  (n=332 pairs)
+
+API: serper
+  ambiguous                       Jaccard=0.640±0.187  KendallTau=0.801±0.207  (n=167 pairs)
+  evolving                        Jaccard=0.575±0.203  KendallTau=0.736±0.239  (n=167 pairs)
+  stable_confusing                Jaccard=0.542±0.210  KendallTau=0.724±0.295  (n=442 pairs)
+  stable_easy                     Jaccard=0.682±0.177  KendallTau=0.778±0.187  (n=332 pairs)
+
+API: tavily
+  ambiguous                       Jaccard=0.654±0.191  KendallTau=0.565±0.333  (n=167 pairs)
+  evolving                        Jaccard=0.570±0.201  KendallTau=0.583±0.373  (n=167 pairs)
+  stable_confusing                Jaccard=0.548±0.210  KendallTau=0.637±0.360  (n=442 pairs)
+  stable_easy                     Jaccard=0.687±0.190  KendallTau=0.700±0.279  (n=332 pairs)

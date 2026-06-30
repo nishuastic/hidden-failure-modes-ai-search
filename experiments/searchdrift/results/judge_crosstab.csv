@@ -1,0 +1,17 @@
+expected_drift_driver,verdict,change_type,count
+ambiguity,different,content_change,107
+ambiguity,partial,content_change,138
+ambiguity,partial,framing_change,19
+ambiguity,partial,n/a,9
+ambiguity,same,n/a,704
+index_noise,different,content_change,530
+index_noise,different,framing_change,2
+index_noise,partial,content_change,105
+index_noise,partial,framing_change,41
+index_noise,partial,n/a,13
+index_noise,same,n/a,3845
+world_change,different,content_change,313
+world_change,partial,content_change,28
+world_change,partial,framing_change,13
+world_change,partial,n/a,10
+world_change,same,n/a,610

@@ -1,0 +1,71 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets
+.env
+
+# Claude Code session state
+.claude/
+
+# Master progress tracker (working notes, not for submission)
+PROGRESS.md
+
+# HEC guidelines reference (not part of the submission)
+_HEC Paris - Research Paper - Guidelines*.pdf
+
+# Stray scratch files
+research/Untitled
+
+# Archived / killed research ideas
+archive/
+
+# Tool caches
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Data files (large, regenerable)
+experiments/*/data/*.json
+experiments/*/data/*.jsonl
+experiments/*/data/*.db
+experiments/*/data/*.sqlite
+
+# Exceptions — SearchDrift needs these committed
+!experiments/searchdrift/data/queries.jsonl
+!experiments/searchdrift/data/searchdrift.db
+!experiments/searchdrift/data/collection_status.jsonl
+
+# SearchDrift batch-API scratch (intermediate; regenerable from searchdrift.db).
+# Final analysis outputs (*.csv, *_summary.txt) are kept tracked.
+experiments/searchdrift/results/*.jsonl
+experiments/searchdrift/results/batch_*_id*.txt
+
+# OS
+.DS_Store
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.run.xml
+*.bcf
+
+# Compiled thesis PDFs (submitted separately)
+thesis/main.pdf
+thesis/ResearchPaper2026_*.pdf

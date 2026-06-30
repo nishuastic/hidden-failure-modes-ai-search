@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Env
+.env
+.env.local
+
+# Logs (kept out of git — reproduce by re-running)
+logs/
+*.log
+
+# Ad-hoc archive
+results/_archive/
+
+# OS
+.DS_Store

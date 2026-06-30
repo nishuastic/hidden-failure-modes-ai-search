@@ -1,0 +1,40 @@
+[project]
+name = "source-provenance"
+version = "0.1.0"
+description = "Experiment A: information distortion through the RAG pipeline (H1 page->snippet, H2 snippet->answer)"
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=1.55.0",
+    "python-dotenv>=1.0.1",
+    "httpx>=0.27.0",
+    "trafilatura>=1.12.0",
+    "pandas>=2.2.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.0",
+    "tqdm>=4.66.0",
+    "ragas>=0.4.3",
+    "langchain-openai>=1.2.2",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+    "pandas-stubs>=2.2.0",
+    "types-tqdm>=4.66.0",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["trafilatura.*", "ragas.*", "langchain_openai.*", "seaborn.*", "matplotlib.*"]
+ignore_missing_imports = true

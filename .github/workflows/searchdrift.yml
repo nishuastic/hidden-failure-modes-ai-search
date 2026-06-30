@@ -1,0 +1,64 @@
+name: SearchDrift Collection
+
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Test mode — only 10 queries (2 per category)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Run SearchDrift collector
+        working-directory: experiments/searchdrift
+        run: uv run python -m src.collector ${{ github.event.inputs.test == 'true' && '--test' || '' }}
+        env:
+          LINKUP_API_KEY: ${{ secrets.LINKUP_API_KEY }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
+
+      - name: Upload database artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: searchdrift-${{ github.run_number }}
+          path: experiments/searchdrift/data/searchdrift.db
+          retention-days: 90
+
+      - name: Upload status log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: searchdrift-status-${{ github.run_number }}
+          path: experiments/searchdrift/data/collection_status.jsonl
+          retention-days: 90
+
+      - name: Commit database back to repo
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add experiments/searchdrift/data/searchdrift.db experiments/searchdrift/data/collection_status.jsonl
+          git diff --cached --quiet || git commit -m "searchdrift: collection run $(date -u +%Y-%m-%d)"
+          git checkout -- . || true
+          git pull --rebase origin main
+          git push

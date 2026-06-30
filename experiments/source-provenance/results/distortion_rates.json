@@ -1,0 +1,28 @@
+{
+  "h1": {
+    "n_total": 411,
+    "n_fetched": 356,
+    "fetch_success_rate": 86.6,
+    "distortion_rates": {
+      "faithful": 0.5983,
+      "meaning_shift": 0.0112,
+      "decontextualization": 0.2303,
+      "composite": 0.059,
+      "fabrication": 0.1011
+    },
+    "distortion_counts": {
+      "faithful": 213,
+      "meaning_shift": 4,
+      "decontextualization": 82,
+      "composite": 21,
+      "fabrication": 36
+    }
+  },
+  "h2": {
+    "n_evaluated": 137,
+    "mean_faithfulness": 0.774,
+    "median_faithfulness": 0.8
+  },
+  "h1_model": "gpt-4o-mini",
+  "h2_model": "gpt-4o-mini"
+}

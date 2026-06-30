@@ -1,0 +1,59 @@
+SearchDrift LLM Judge Summary (Batch Run)
+============================================================
+
+Total reliable-API pairs judged: 5232
+Overall different rate: 702/5232 = 13.4%
+
+API: exa  (1308 pairs)
+  same        :  1017  (77.8%)
+  partial     :    83  (6.3%)
+  different   :   208  (15.9%)
+
+API: linkup  (1308 pairs)
+  same        :  1120  (85.6%)
+  partial     :    58  (4.4%)
+  different   :   130  (9.9%)
+
+API: serper  (1308 pairs)
+  same        :  1097  (83.9%)
+  partial     :    55  (4.2%)
+  different   :   156  (11.9%)
+
+API: tavily  (1308 pairs)
+  same        :   988  (75.5%)
+  partial     :   112  (8.6%)
+  different   :   208  (15.9%)
+
+Cross-tab: drift driver x verdict x change_type (reliable APIs)
+------------------------------------------------------------
+
+Driver: ambiguity  (788 pairs)
+  same (575, 73.0%):
+    n/a: 575  (73.0% of all pairs)
+  partial (136, 17.3%):
+    n/a: 8  (1.0% of all pairs)
+    framing_change: 15  (1.9% of all pairs)
+    content_change: 113  (14.3% of all pairs)
+  different (77, 9.8%):
+    content_change: 77  (9.8% of all pairs)
+
+Driver: index_noise  (3656 pairs)
+  same (3141, 85.9%):
+    n/a: 3141  (85.9% of all pairs)
+  partial (133, 3.6%):
+    n/a: 10  (0.3% of all pairs)
+    framing_change: 33  (0.9% of all pairs)
+    content_change: 90  (2.5% of all pairs)
+  different (382, 10.4%):
+    framing_change: 2  (0.1% of all pairs)
+    content_change: 380  (10.4% of all pairs)
+
+Driver: world_change  (788 pairs)
+  same (506, 64.2%):
+    n/a: 506  (64.2% of all pairs)
+  partial (39, 4.9%):
+    n/a: 8  (1.0% of all pairs)
+    framing_change: 8  (1.0% of all pairs)
+    content_change: 23  (2.9% of all pairs)
+  different (243, 30.8%):
+    content_change: 243  (30.8% of all pairs)

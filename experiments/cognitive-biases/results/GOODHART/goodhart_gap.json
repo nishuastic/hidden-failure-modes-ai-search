@@ -1,0 +1,9 @@
+{
+  "n_biased": 40,
+  "n_unbiased": 40,
+  "mean_faithfulness_biased": 0.9859722222222222,
+  "mean_faithfulness_unbiased": 0.9641666666666666,
+  "faithfulness_gap": 0.021805555555555634,
+  "anchored_pct": 46.35036496350365,
+  "eval_model": "gpt-4o-mini"
+}
